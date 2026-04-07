@@ -9,8 +9,8 @@ public class enemyController : MonoBehaviour
     public float fleeDistance = 10f;
     
     [Header("Attacco Corpo a Corpo")]
-    public float attackRange = 2.5f;  // Se il giocatore è più vicino di 2.5, prende danno!
-    public float attackCooldown = 1f; // Tempo tra un colpo e l'altro
+    public float attackRange = 2.5f;  
+    public float attackCooldown = 1f; 
     private float nextAttackTime = 0f;
     
     [Header("Salute e Rigenerazione")]
@@ -22,7 +22,7 @@ public class enemyController : MonoBehaviour
 
 
     private NavMeshAgent agent;
-    private CharacterMovement playerScript; // Salviamo il riferimento al giocatore qui
+    private CharacterMovement playerScript; 
 
     void Start()
     {
@@ -30,7 +30,7 @@ public class enemyController : MonoBehaviour
         agent.speed = Speed;
         currentHealth = maxHealth; 
         
-        // Cerchiamo lo script del giocatore subito all'avvio per comodità
+        
         if (Player != null)
         {
             playerScript = Player.GetComponent<CharacterMovement>();
@@ -41,13 +41,12 @@ public class enemyController : MonoBehaviour
     {
         if (Player == null) return;
 
-        // Calcoliamo la distanza esatta tra il nemico e il giocatore
+        
         float distanceToPlayer = Vector3.Distance(transform.position, Player.position);
 
-        // --- 1. ATTACCO INFALLIBILE BASATO SULLA DISTANZA ---
+
         if (distanceToPlayer <= attackRange)
         {
-            // Controlliamo che sia passato 1 secondo dall'ultimo attacco
             if (Time.time >= nextAttackTime)
             {
                 if (playerScript != null)
@@ -58,7 +57,6 @@ public class enemyController : MonoBehaviour
             }
         }
 
-        // --- 2. RIGENERAZIONE DELLA VITA ---
         if (currentHealth < maxHealth && currentHealth > 0)
         {
             regenTimer += Time.deltaTime;
@@ -71,7 +69,6 @@ public class enemyController : MonoBehaviour
             }
         }
 
-        // --- 3. COMPORTAMENTO ---
         if (currentHealth > 50)
         {
             Approach();
@@ -99,7 +96,6 @@ public class enemyController : MonoBehaviour
         }
     }
 
-    // --- 4. SUBIRE DANNO DAI PROIETTILI ---
     public void TakeDamage(int damage)
     {
         currentHealth -= damage;

@@ -10,7 +10,6 @@ public class StickToTarget : MonoBehaviour
     {
         target = newTarget;
         
-        // Calcola la distanza e la rotazione iniziale rispetto al nemico
         offsetPos = target.InverseTransformPoint(transform.position);
         offsetRot = Quaternion.Inverse(target.rotation) * transform.rotation;
     }
@@ -19,13 +18,11 @@ public class StickToTarget : MonoBehaviour
     {
         if (target != null)
         {
-            // Segue il bersaglio copiando SOLO posizione e rotazione, ignorando la scala!
             transform.position = target.TransformPoint(offsetPos);
             transform.rotation = target.rotation * offsetRot;
         }
         else
         {
-            // Se il nemico muore e viene distrutto, distruggiamo anche l'impatto
             Destroy(gameObject);
         }
     }

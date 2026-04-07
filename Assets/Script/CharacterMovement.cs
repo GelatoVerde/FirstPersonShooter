@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.UI; // Fondamentale per usare la UI!
+using UnityEngine.UI; 
 
 public class CharacterMovement : MonoBehaviour
 {
@@ -9,9 +9,9 @@ public class CharacterMovement : MonoBehaviour
     public float jumpHeight = 1.5f;
     
     [Header("Health & UI")]
-    public float maxHealth = 100f; // Usiamo float per calcolare la percentuale della barra
+    public float maxHealth = 100f; 
     public float currentHealth;
-    public Image healthBar; // L'immagine UI che si riempirà/svuoterà
+    public Image healthBar; 
 
     private CharacterController cc;
     private Vector3 velocity;
@@ -21,7 +21,7 @@ public class CharacterMovement : MonoBehaviour
     {
         cc = GetComponent<CharacterController>();
         
-        // Inizializza la vita al massimo all'avvio
+      
         currentHealth = maxHealth;
         UpdateHealthUI();
     }
@@ -45,12 +45,12 @@ public class CharacterMovement : MonoBehaviour
         cc.Move((move * speed + velocity) * Time.deltaTime);
     }
 
-    // Funzione chiamata dai nemici quando toccano il player
+   
     public void TakeDamage(float damage)
     {
         currentHealth -= damage;
         
-        // Impedisce alla vita di andare sotto lo zero
+        
         if (currentHealth < 0) currentHealth = 0; 
         
         UpdateHealthUI();
@@ -66,7 +66,7 @@ public class CharacterMovement : MonoBehaviour
     {
         if (healthBar != null)
         {
-            // Il fillAmount richiede un valore tra 0 e 1. (es. 50/100 = 0.5)
+           
             healthBar.fillAmount = currentHealth / maxHealth;
         }
     }
@@ -74,18 +74,17 @@ public class CharacterMovement : MonoBehaviour
     void Die()
     {
         Debug.Log("Il giocatore è morto!");
-        // Qui puoi inserire la logica di Game Over (es. ricaricare la scena)
-        // UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+        
     }
-    // Aggiungi questo codice dentro lo script CharacterMovement
+   
 private void OnTriggerEnter(Collider other)
 {
-    // Controlla se l'oggetto toccato ha il tag "KillBox"
+    
     if (other.CompareTag("KillBox"))
     {
         Debug.Log("Il giocatore è caduto nella KillBox!");
         
-        // Applichiamo un danno pari alla vita massima per ucciderlo istantaneamente
+       
         TakeDamage(maxHealth); 
     }
 }
